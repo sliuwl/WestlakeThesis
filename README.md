@@ -10,7 +10,7 @@
 ![language](https://img.shields.io/badge/language-Chinese-red)
 [![Build](https://github.com/sliuwl/WestlakeThesis/actions/workflows/build.yml/badge.svg)](https://github.com/sliuwl/WestlakeThesis/actions/workflows/build.yml)
 
-`wuthesis` 是一个面向西湖大学本科、硕士、博士学位论文与开题报告的 LaTeX 模板。
+`wuthesis` 是一个面向西湖大学本科毕业设计与开题报告的 LaTeX 模板。
 它基于 [fduthesis](https://github.com/stone-zeng/fduthesis) 改写，使用 `ctexbook`
 排版中文，支持 XeLaTeX 与 LuaLaTeX 编译。
 
