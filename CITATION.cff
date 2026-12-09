@@ -9,6 +9,7 @@ authors:
   - family-names: Liu
     given-names: Shi
     email: sliutheory@outlook.com
+repository-code: "https://github.com/sliuwl/WestlakeThesis"
 version: 0.1.0
 date-released: 2026-12-09
 license: LPPL-1.3c

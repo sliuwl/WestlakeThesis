@@ -2,10 +2,13 @@
 
 **西湖大学学位论文 LaTeX 模板**
 
+仓库：<https://github.com/sliuwl/WestlakeThesis>
+
 ![version](https://img.shields.io/badge/version-0.1.0-blue)
 ![LaTeX](https://img.shields.io/badge/LaTeX-XeLaTeX%20%7C%20LuaLaTeX-008080)
 ![license](https://img.shields.io/badge/license-LPPL--1.3c-lightgrey)
-![language](https://img.shields.io/badge/language-中文-red)
+![language](https://img.shields.io/badge/language-Chinese-red)
+[![Build](https://github.com/sliuwl/WestlakeThesis/actions/workflows/build.yml/badge.svg)](https://github.com/sliuwl/WestlakeThesis/actions/workflows/build.yml)
 
 `wuthesis` 是一个面向西湖大学本科、硕士、博士学位论文与开题报告的 LaTeX 模板。
 它基于 [fduthesis](https://github.com/stone-zeng/fduthesis) 改写，使用 `ctexbook`
