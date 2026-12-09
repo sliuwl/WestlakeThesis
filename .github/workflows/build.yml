@@ -1,0 +1,51 @@
+name: Build
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check-sync:
+    name: Check class files in sync
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify Thesis/ and Proposal/ copies match src/
+        run: ./scripts/sync-class.sh --check
+
+  build:
+    name: Build ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: thesis
+            dir: Thesis
+            file: thesis.tex
+          - name: proposal
+            dir: Proposal
+            file: proposal.tex
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile with XeLaTeX
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: ${{ matrix.dir }}
+          root_file: ${{ matrix.file }}
+          latexmk_use_xelatex: true
+          args: -interaction=nonstopmode -halt-on-error
+
+      - name: Upload PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}-pdf
+          path: ${{ matrix.dir }}/${{ matrix.name }}.pdf
+          if-no-files-found: error

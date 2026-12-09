@@ -1,0 +1,2 @@
+# 模板需要 XeLaTeX（xeCJK / fontspec）
+$pdf_mode = 5;

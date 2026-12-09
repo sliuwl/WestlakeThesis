@@ -1,0 +1,26 @@
+name: 功能建议
+description: 提出新功能、版式改进或文档建议
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: motivation
+    attributes:
+      label: 需求背景
+      description: 你遇到了什么问题？为什么现有模板不能满足？
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议方案
+      description: 描述你期望的行为、接口或版式效果。
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 其他可选方案
+      description: 如有其他实现思路，欢迎一并说明。

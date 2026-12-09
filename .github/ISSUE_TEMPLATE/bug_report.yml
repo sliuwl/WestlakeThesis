@@ -1,0 +1,63 @@
+name: 问题反馈
+description: 报告编译错误、排版问题或文档缺陷
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！请尽量提供可复现的信息，便于定位问题。
+
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+      description: 清楚说明发生了什么，以及你期望的结果。
+    validations:
+      required: true
+
+  - type: dropdown
+    id: document
+    attributes:
+      label: 受影响的对象
+      options:
+        - Thesis（毕业论文）
+        - Proposal（开题报告）
+        - 类文件 / 版式
+        - User Guide / 文档
+        - 其他
+    validations:
+      required: true
+
+  - type: input
+    id: texlive
+    attributes:
+      label: TeX Live 版本
+      placeholder: "例如 TeX Live 2025（`tex --version`）"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: engine
+    attributes:
+      label: 编译引擎
+      options:
+        - XeLaTeX
+        - LuaLaTeX
+        - 其他 / 不确定
+    validations:
+      required: true
+
+  - type: textarea
+    id: mwe
+    attributes:
+      label: 最小可复现示例（MWE）
+      description: 能触发问题的最短 `.tex` 片段（可附在代码块中）。
+      render: latex
+
+  - type: textarea
+    id: log
+    attributes:
+      label: 日志片段
+      description: `.log` 中与问题相关的报错或警告。
+      render: text

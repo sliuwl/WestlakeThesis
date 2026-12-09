@@ -1,0 +1,44 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build thesis
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: Thesis
+          root_file: thesis.tex
+          latexmk_use_xelatex: true
+          args: -interaction=nonstopmode -halt-on-error
+
+      - name: Build proposal
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: Proposal
+          root_file: proposal.tex
+          latexmk_use_xelatex: true
+          args: -interaction=nonstopmode -halt-on-error
+
+      - name: Package template
+        run: ./scripts/package-release.sh
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.zip
+            Thesis/thesis.pdf
+            Proposal/proposal.pdf
+          generate_release_notes: true

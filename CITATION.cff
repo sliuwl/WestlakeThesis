@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this template in your thesis, please cite it as below."
+title: "wuthesis: 西湖大学学位论文 LaTeX 模板"
+abstract: >-
+  A LaTeX thesis template for Westlake University, supporting bachelor,
+  master, doctor and proposal documents. Based on fduthesis and ctexbook.
+type: software
+authors:
+  - family-names: Liu
+    given-names: Shi
+    email: sliutheory@outlook.com
+version: 0.1.0
+date-released: 2026-12-09
+license: LPPL-1.3c
+keywords:
+  - LaTeX
+  - thesis template
+  - Westlake University
+  - Chinese typesetting

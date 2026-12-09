@@ -1,0 +1,29 @@
+# LaTeX 编译产物
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.xdv
+*.thm
+
+# 示例文档的编译结果（发布的样张在 01SamplePDF/ 中）
+Thesis/thesis.pdf
+Proposal/proposal.pdf
+
+# 发布包与临时目录
+dist/
+
+# 操作系统 / 编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+__pycache__/
